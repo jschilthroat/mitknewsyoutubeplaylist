@@ -1,8 +1,29 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Loading Latest Video...</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Player</title>
+  <style>
+    /* Force body and iframe to take up 100% of the screen edge-to-edge */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #000;
+      overflow: hidden;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <iframe id="player" allow="autoplay; fullscreen"></iframe>
+
   <script>
     const playlistId = 'PLjZ895EYfko-VrrdD-TrnEKyd7wuaeXIh';
     const rssUrl = `https://api.rss2json.com/v1/api.json?rss_url=https://www.youtube.com/feeds/videos.xml?playlist_id=${playlistId}`;
@@ -11,18 +32,16 @@
       .then(response => response.json())
       .then(data => {
         const latestVideoUrl = data.items[0].link;
-        // Extract the video ID from the link
-        const videoId = latestVideoUrl.split('v=')[1];
+        // Extract the clean 11-character Video ID
+        const videoId = latestVideoUrl.split('v=')[1].split('&')[0];
         
-        // Opens the embed player filling the whole screen
-        window.location.href = `https://www.youtube.com/embed/${videoId}?list=${playlistId}&autoplay=1`;
+        // Embed the video natively filling the full browser tab
+        document.getElementById('player').src = `https://www.youtube.com/embed/${videoId}?list=${playlistId}&autoplay=1`;
       })
       .catch(() => {
-        window.location.href = `https://www.youtube.com/playlist?list=${playlistId}`;
+        // Fallback to loading the playlist directly in the frame if fetching fails
+        document.getElementById('player').src = `https://www.youtube.com/embed/videoseries?list=${playlistId}&autoplay=1`;
       });
   </script>
-</head>
-<body>
-  <p>Loading latest video...</p>
 </body>
 </html>
