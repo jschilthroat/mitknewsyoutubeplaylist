@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Loading Latest Video...</title>
+  <script>
+    const playlistId = 'PLjZ895EYfko-VrrdD-TrnEKyd7wuaeXIh';
+    const rssUrl = `https://api.rss2json.com/v1/api.json?rss_url=https://www.youtube.com/feeds/videos.xml?playlist_id=${playlistId}`;
+
+    fetch(rssUrl)
+      .then(response => response.json())
+      .then(data => {
+        const latestVideoUrl = data.items[0].link;
+        // Redirects directly to the newest video + attaches the playlist queue
+        window.location.href = `${latestVideoUrl}&list=${playlistId}`;
+      })
+      .catch(() => {
+        // Fallback to the regular playlist page if fetching fails
+        window.location.href = `https://www.youtube.com/playlist?list=${playlistId}`;
+      });
+  </script>
+</head>
+<body>
+  <p>Loading latest video...</p>
+</body>
+</html>
