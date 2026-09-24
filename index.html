@@ -11,11 +11,13 @@
       .then(response => response.json())
       .then(data => {
         const latestVideoUrl = data.items[0].link;
-        // Redirects directly to the newest video + attaches the playlist queue
-        window.location.href = `${latestVideoUrl}&list=${playlistId}`;
+        // Extract the video ID from the link
+        const videoId = latestVideoUrl.split('v=')[1];
+        
+        // Opens the embed player filling the whole screen
+        window.location.href = `https://www.youtube.com/embed/${videoId}?list=${playlistId}&autoplay=1`;
       })
       .catch(() => {
-        // Fallback to the regular playlist page if fetching fails
         window.location.href = `https://www.youtube.com/playlist?list=${playlistId}`;
       });
   </script>
