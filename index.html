@@ -35,12 +35,12 @@
         // Extract the clean 11-character Video ID
         const videoId = latestVideoUrl.split('v=')[1].split('&')[0];
         
-        // Embed the video natively filling the full browser tab
-        document.getElementById('player').src = `https://www.youtube.com/embed/${videoId}?list=${playlistId}&autoplay=1`;
+        // Embed the video natively with playlist loop parameters
+        document.getElementById('player').src = `https://www.youtube.com/embed/${videoId}?list=${playlistId}&autoplay=1&loop=1`;
       })
       .catch(() => {
         // Fallback to loading the playlist directly in the frame if fetching fails
-        document.getElementById('player').src = `https://www.youtube.com/embed/videoseries?list=${playlistId}&autoplay=1`;
+        document.getElementById('player').src = `https://www.youtube.com/embed/videoseries?list=${playlistId}&autoplay=1&loop=1`;
       });
   </script>
 </body>
